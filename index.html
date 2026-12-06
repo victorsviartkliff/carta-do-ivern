@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Uma carta do Ivern</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#dfe9dc; --bg2:#c9dcc8; --paper:#fbfaf3; --ink:#1f3a2b; --soft:#5b7565;
+  --accent:#d6567a; --env:#a9c4a4; --env2:#8fb08b; --line:#cfdccf;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1d1a; --bg2:#16302a; --paper:#eef0e2; --ink:#1f3a2b; --soft:#4d6857; --accent:#e0698b; --env:#2f5a49; --env2:#264a3c; --line:#c9d3bf; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1d1a; --bg2:#16302a; --paper:#eef0e2; --ink:#1f3a2b; --soft:#4d6857; --accent:#e0698b; --env:#2f5a49; --env2:#264a3c; --line:#c9d3bf; color-scheme:dark;
+}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;min-height:100%;
+  background:radial-gradient(ellipse at 50% 0%,var(--bg2),var(--bg) 70%) fixed;
+  font-family:'Lora',Georgia,serif;color:var(--ink);
+  display:flex;justify-content:center;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+main{width:100%;max-width:640px;padding:28px 18px 60px;box-sizing:border-box}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* envelope */
+#envelope{display:flex;flex-direction:column;align-items:center;gap:22px;min-height:80vh;justify-content:center}
+.env-btn{background:none;border:0;padding:0;perspective:900px}
+.env{position:relative;width:min(86vw,360px);aspect-ratio:3/2;background:var(--env);border-radius:6px;box-shadow:0 18px 40px rgba(10,30,20,.28);transition:transform .3s}
+.env-btn:hover .env{transform:translateY(-4px) rotate(-1deg)}
+.env::before{content:"";position:absolute;inset:0;border-radius:6px;background:linear-gradient(to top right,var(--env2) 50%,transparent 50.2%),linear-gradient(to top left,var(--env2) 50%,transparent 50.2%);opacity:.55}
+.flap{position:absolute;left:0;right:0;top:0;height:58%;background:var(--env2);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s ease}
+.seal{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:var(--accent);display:grid;place-items:center;font-size:32px;box-shadow:0 3px 8px rgba(0,0,0,.3);z-index:2;transition:opacity .4s}
+.to{position:absolute;bottom:14%;width:100%;text-align:center;font-family:'Caveat',cursive;font-size:1.6rem;color:var(--ink);opacity:.8}
+.opening .flap{transform:rotateX(180deg)}
+.opening .seal{opacity:0}
+.hint{font-family:'Caveat',cursive;font-size:1.5rem;color:var(--soft);margin:0}
+:root[data-theme="dark"] .hint{color:#9fc0ab}
+@media (prefers-color-scheme:dark){.hint{color:#9fc0ab}}
+
+/* letter */
+#letter{display:none}
+#letter.show{display:block;animation:rise .9s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.paper{
+  background:var(--paper);color:var(--ink);border-radius:4px;
+  padding:34px 28px 36px;box-shadow:0 20px 50px rgba(10,30,20,.3);
+  background-image:repeating-linear-gradient(transparent 0 35px,var(--line) 35px 36px);
+  background-position:0 22px;
+}
+.paper p{font-family:'Caveat',cursive;font-size:1.65rem;line-height:36px;margin:0 0 36px;max-width:34em}
+.paper h1{font-family:'Caveat',cursive;font-weight:600;font-size:2.3rem;line-height:36px;margin:0 0 36px}
+.sign{text-align:right;font-family:'Caveat',cursive;font-size:2rem;line-height:36px;margin:0}
+.sign small{display:block;font-size:1.3rem;color:var(--soft)}
+.ps{margin-top:36px!important;color:var(--soft)}
+.reveal{display:block;margin:30px auto 0;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:14px 26px;font-family:'Lora',serif;font-size:1.05rem;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.reveal[hidden]{display:none}
+
+/* filho */
+#son{display:none;text-align:center;margin-top:34px}
+#son.show{display:block}
+#son svg{width:min(70vw,240px);height:auto;overflow:visible}
+#son .grow{transform-origin:50% 100%;transform-box:fill-box;animation:grow 2.4s cubic-bezier(.2,.8,.2,1) both}
+#son .a1{animation-delay:.9s}#son .a2{animation-delay:1.4s}
+#son .flower{transform-origin:center;transform-box:fill-box;animation:bloom 1s 2.4s ease both}
+@keyframes grow{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes bloom{from{transform:scale(0) rotate(-90deg)}to{transform:none}}
+#son p{font-family:'Caveat',cursive;font-size:1.9rem;margin:10px 0 0;color:var(--ink);opacity:0;animation:fade 1s 3.2s ease both}
+[data-theme="dark"] #son p{color:#e6efe0}
+@media (prefers-color-scheme:dark){#son p{color:#e6efe0}}
+@keyframes fade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<main>
+  <section id="envelope">
+    <button class="env-btn" id="open" aria-label="Abrir a carta do Ivern">
+      <div class="env" id="env"><div class="flap"></div><div class="seal" aria-hidden="true">🌵</div><div class="to">para você</div></div>
+    </button>
+    <p class="hint">toque para abrir</p>
+  </section>
+
+  <article id="letter" aria-live="polite">
+    <div class="paper">
+      <h1>Querida amiga,</h1>
+      <p>Sou eu, o Ivern. Sim, aquele que passou 8 anos perto de você sem reclamar de nada (só do excesso de água de vez em quando, mas isso fica entre nós).</p>
+      <p>Fui um presente de duas pessoas que gostam muito de você. Elas me escolheram, me entregaram meio com medo de eu não durar, e eu durei. Oito anos. Acho que foi um bom resultado para um cacto.</p>
+      <p>No ano passado eu me fui. Não foi culpa sua: cacto também tem o seu tempo. Mas pensei bastante em como me despedir direito, e uma carta me pareceu o mínimo.</p>
+      <p>Só que existe uma coisa que a gente sabe e quase ninguém conta: cacto nunca vai embora de verdade. Cacto deixa um filhote. Eu tive tempo de pensar no assunto, e ele já está a caminho. Logo, logo ele estará nas suas mãos.</p>
+      <p>Quando ele chegar, cuida dele do jeito que você me cuidou: muito sol, pouca água e uma conversa de vez em quando. Eu ouvia tudo, viu? Ele vai ouvir também.</p>
+      <p>Ele ainda não tem nome. Deixo com você, nome de cacto é coisa séria.</p>
+      <p>Feliz aniversário. Obrigado pelos 8 anos.</p>
+      <p class="sign">Com espinhos e carinho,<br>Ivern<small>pai de cacto, agora oficialmente</small></p>
+      <p class="ps">P.S.: ele é bem menor que eu. Mas dá tempo dele crescer.</p>
+    </div>
+    <button class="reveal" id="meet">Conhecer meu filho</button>
+
+    <div id="son">
+      <svg viewBox="0 0 200 220" role="img" aria-label="Um cacto pequeno num vaso, com uma flor rosa no topo">
+        <g class="grow">
+          <path class="grow a1" d="M70 130 v-22 a10 10 0 0 1 20 0 v12" fill="none" stroke="#3f8a5c" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="grow a2" d="M130 120 v-30 a10 10 0 0 1 20 0 v18" fill="none" stroke="#3f8a5c" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="82" y="40" width="36" height="110" rx="18" fill="#4a9d6a"/>
+          <path d="M100 52v90M90 60v76M110 60v76" stroke="#3b8559" stroke-width="2" fill="none"/>
+          <g stroke="#f3f0d8" stroke-width="2" stroke-linecap="round"><path d="M80 70h-6M80 100h-6M120 80h6M120 112h6M100 46v-6"/></g>
+        </g>
+        <g class="flower"><circle cx="100" cy="36" r="9" fill="#d6567a"/><circle cx="91" cy="30" r="7" fill="#e87a99"/><circle cx="109" cy="30" r="7" fill="#e87a99"/><circle cx="100" cy="26" r="7" fill="#e87a99"/><circle cx="100" cy="35" r="4" fill="#f6d36b"/></g>
+        <path d="M58 150h84l-10 56a8 8 0 0 1-8 6H76a8 8 0 0 1-8-6z" fill="#c8704a"/>
+        <rect x="52" y="142" width="96" height="16" rx="5" fill="#d9825a"/>
+      </svg>
+      <p>Já estou a caminho. Até logo!</p>
+    </div>
+  </article>
+</main>
+<script>
+(function(){
+  var open=document.getElementById('open'), env=document.getElementById('envelope'),
+      letter=document.getElementById('letter'), meet=document.getElementById('meet'),
+      son=document.getElementById('son');
+  open.addEventListener('click',function(){
+    document.getElementById('env').classList.add('opening');
+    open.disabled=true;
+    setTimeout(function(){
+      env.style.display='none';
+      letter.classList.add('show');
+      window.scrollTo(0,0);
+    },900);
+  });
+  meet.addEventListener('click',function(){
+    meet.hidden=true;
+    son.classList.add('show');
+    son.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+})();
+</script>
+</body>
+</html>
